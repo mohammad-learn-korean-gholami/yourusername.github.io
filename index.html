@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ⬇️ عنوانی که در تب مرورگر نمایش داده می‌شود — عوضش کن -->
+<title>محمد غلامی — ادیتور</title>
+<meta name="description" content="محمد غلامی، ادیتور ویدیو و عکاس">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== رنگ‌ها — اگه خواستی عوضشون کن، فقط همین چند خط ===== */
+  :root {
+    --bg:        #0e0e0f;  /* پس‌زمینه اصلی (تیره) */
+    --bg-soft:   #17171a;  /* پس‌زمینه کارت‌ها */
+    --line:      #26262b;  /* خط‌های جداکننده */
+    --text:      #e8e6e1;  /* متن اصلی */
+    --text-dim:  #8b8a86;  /* متن کم‌رنگ */
+    --accent:    #d4a24c;  /* رنگ تأکید (طلایی گرم) */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== هدر بالا ===== */
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 0; border-bottom: 1px solid var(--line);
+  }
+  .logo { font-weight: 800; font-size: 17px; letter-spacing: -0.3px; }
+  .logo span { color: var(--accent); }
+  nav a {
+    color: var(--text-dim); text-decoration: none; font-size: 14px;
+    margin-right: 22px; transition: color .2s;
+  }
+  nav a:hover, nav a:focus-visible { color: var(--text); }
+  nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  /* ===== بخش اول: معرفی (هیرو) ===== */
+  .hero { padding: 90px 0 70px; border-bottom: 1px solid var(--line); }
+  .hero .role {
+    color: var(--accent); font-size: 15px; font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 7vw, 64px); font-weight: 800;
+    line-height: 1.3; letter-spacing: -1px; margin-bottom: 22px;
+  }
+  .hero p {
+    color: var(--text-dim); font-size: 17px; max-width: 560px;
+  }
+  .hero .cta { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 26px; border-radius: 6px;
+    text-decoration: none; font-size: 15px; font-weight: 600;
+    transition: opacity .2s, background .2s;
+  }
+  .btn-primary { background: var(--accent); color: #141414; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn:hover { opacity: .85; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* ===== بخش‌های عمومی ===== */
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  h2 {
+    font-size: 14px; font-weight: 600; color: var(--accent);
+    margin-bottom: 30px; letter-spacing: 0;
+  }
+
+  /* ===== مهارت‌ها ===== */
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill {
+    background: var(--bg-soft); border: 1px solid var(--line);
+    padding: 10px 20px; border-radius: 6px; font-size: 15px;
+    transition: border-color .2s;
+  }
+  .skill:hover { border-color: var(--accent); }
+
+  /* ===== نمونه‌کارها ===== */
+  .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .work {
+    background: var(--bg-soft); border: 1px solid var(--line);
+    border-radius: 8px; overflow: hidden; text-decoration: none; color: var(--text);
+    transition: border-color .2s; display: block;
+  }
+  .work:hover { border-color: var(--accent); }
+  .work:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .work .thumb {
+    aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center;
+    color: var(--text-dim); font-size: 34px; background: #1b1b1f;
+    border-bottom: 1px solid var(--line);
+  }
+  .work .info { padding: 16px 18px; }
+  .work .info h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .work .info p { font-size: 13px; color: var(--text-dim); }
+
+  /* ===== درباره ===== */
+  .about-text { max-width: 620px; color: var(--text-dim); font-size: 16px; }
+  .about-text strong { color: var(--text); font-weight: 600; }
+
+  /* ===== ارتباط ===== */
+  .contact-list { display: flex; flex-direction: column; gap: 0; max-width: 480px; }
+  .contact-list a {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 4px; border-bottom: 1px solid var(--line);
+    color: var(--text); text-decoration: none; font-size: 15px;
+    transition: color .2s;
+  }
+  .contact-list a:first-child { border-top: 1px solid var(--line); }
+  .contact-list a:hover { color: var(--accent); }
+  .contact-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .contact-list .val { color: var(--text-dim); font-size: 14px; direction: ltr; }
+
+  /* ===== فوتر ===== */
+  footer { padding: 36px 0 48px; color: var(--text-dim); font-size: 13px; }
+
+  /* ===== موبایل ===== */
+  @media (max-width: 600px) {
+    nav { display: none; }
+    .hero { padding: 60px 0 50px; }
+    section { padding: 48px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ===== هدر ===== -->
+  <header>
+    <!-- ⬇️ اسم کوتاه برای لوگو — عوضش کن -->
+    <div class="logo">م. غلامی<span>.</span></div>
+    <nav>
+      <a href="#skills">مهارت‌ها</a>
+      <a href="#works">نمونه‌کارها</a>
+      <a href="#about">درباره من</a>
+      <a href="#contact">ارتباط</a>
+    </nav>
+  </header>
+
+  <!-- ===== هیرو: معرفی اول ===== -->
+  <div class="hero">
+    <!-- ⬇️ نقش شغلی‌ات — عوضش کن -->
+    <div class="role">ادیتور ویدیو و عکاس</div>
+    <!-- ⬇️ اسم کامل — عوضش کن -->
+    <h1>محمد غلامی</h1>
+    <!-- ⬇️ جمله معرفی — عوضش کن -->
+    <p>
+      با برش، رنگ و صدا قصه‌ای می‌سازم که بیننده را تا آخر نگه دارد.
+      تدوین تبلیغات، موزیک‌ویدیو و محتوای شبکه‌های اجتماعی.
+    </p>
+    <div class="cta">
+      <!-- ⬇️ لینک نمونه‌کارها (می‌تونه لینک آپارات یا اینستاگرامت باشه) — عوضش کن -->
+      <a class="btn btn-primary" href="#works">دیدن نمونه‌کارها</a>
+      <!-- ⬇️ لینک ارتباط — عوضش کن -->
+      <a class="btn btn-ghost" href="#contact">ارتباط با من</a>
+    </div>
+  </div>
+
+  <!-- ===== مهارت‌ها ===== -->
+  <section id="skills">
+    <h2>مهارت‌ها</h2>
+    <!-- ⬇️ هر مهارت یک خط است؛ اضافه/کم کن — عوضش کن -->
+    <div class="skills">
+      <div class="skill">Adobe Premiere Pro</div>
+      <div class="skill">Adobe After Effects</div>
+      <div class="skill">Adobe Photoshop</div>
+      <div class="skill">فیلم‌برداری</div>
+      <div class="skill">عکاسی</div>
+      <div class="skill">رنگ‌پردازی</div>
+      <div class="skill">طراحی صدا</div>
+    </div>
+  </section>
+
+  <!-- ===== نمونه‌کارها ===== -->
+  <section id="works">
+    <h2>نمونه‌کارها</h2>
+    <!-- ⬇️ نمونه‌ها را با کارهای خودت عوض کن؛ href را به لینک ویدیو/پروژه‌ات تغییر بده — عوضش کن -->
+    <div class="works">
+      <a class="work" href="#">
+        <div class="thumb">▶</div>
+        <div class="info">
+          <h3>تیزر تبلیغاتی برند مد</h3>
+          <p>تدوین و رنگ — ۱۴۰۴</p>
+        </div>
+      </a>
+      <a class="work" href="#">
+        <div class="thumb">▶</div>
+        <div class="info">
+          <h3>موزیک‌ویدیو رپ فارسی</h3>
+          <p>ادیتور و جلوه‌های بصری — ۱۴۰۴</p>
+        </div>
+      </a>
+      <a class="work" href="#">
+        <div class="thumb">▶</div>
+        <div class="info">
+          <h3>کلیپ معرفی رستوران</h3>
+          <p>فیلم‌برداری و تدوین — ۱۴۰۳</p>
+        </div>
+      </a>
+      <a class="work" href="#">
+        <div class="thumb">▶</div>
+        <div class="info">
+          <h3>مجموعه عکس محصول</h3>
+          <p>عکاسی و رتوش — ۱۴۰۳</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== درباره من ===== -->
+  <section id="about">
+    <h2>درباره من</h2>
+    <!-- ⬇️ پاراگراف معرفی — عوضش کن -->
+    <p class="about-text">
+      من <strong>محمد غلامی</strong> هستم، ادیتور و تصویربردار.
+      چند سالی است که با نرم‌افزارهای <strong>Premiere، After Effects و Photoshop</strong> کار می‌کنم
+      و در زمینه فیلم‌برداری و عکاسی هم فعالیت دارم.
+      تمرکز من ساخت ویدیوهایی است که هم از نظر بصری تمیز باشند
+      و هم پیام کارفرما را روشن به بیننده برسانند.
+      با پروژه‌های کوتاه و بلند، از تیزر تبلیغاتی تا محتوای شبکه‌های اجتماعی،
+      تجربه همکاری با برندها و افراد مختلف را دارم.
+    </p>
+  </section>
+
+  <!-- ===== ارتباط ===== -->
+  <section id="contact">
+    <h2>ارتباط با من</h2>
+    <!-- ⬇️ راه‌های ارتباطی‌ات را عوض کن؛ هر کدام را نداری، کل <a> آن را حذف کن — عوضش کن -->
+    <div class="contact-list">
+      <a href="mailto:example@example.com">
+        <span>ایمیل</span>
+        <span class="val">example@example.com</span>
+      </a>
+      <a href="https://instagram.com/yourusername" target="_blank" rel="noopener">
+        <span>اینستاگرام</span>
+        <span class="val">@yourusername</span>
+      </a>
+      <a href="https://t.me/yourusername" target="_blank" rel="noopener">
+        <span>تلگرام</span>
+        <span class="val">@yourusername</span>
+      </a>
+      <a href="https://aparat.com/yourusername" target="_blank" rel="noopener">
+        <span>آپارات</span>
+        <span class="val">aparat.com/yourusername</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== فوتر ===== -->
+  <footer>
+    <!-- ⬇️ سال و اسم — عوضش کن -->
+    © ۱۴۰۴ محمد غلامی — تمام حقوق محفوظ است.
+  </footer>
+
+</div>
+
+</body>
+</html>
